@@ -58,7 +58,7 @@ func TestShow_guard(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Show() error: %v", err)
 	}
-	if !strings.Contains(out, "[guard]") {
-		t.Errorf("Show() missing [guard]:\n%s", out)
+	if !strings.Contains(out, "[guard]\n  protect_main = false") {
+		t.Errorf("Show() missing resolved [guard]:\n%s", out)
 	}
 }
