@@ -43,6 +43,12 @@ func Show(repoRoot string) (string, error) {
 		source = "built-in defaults"
 	}
 
+	protect, err := resolveProtectMain(repoRoot)
+	if err != nil {
+		return "", err
+	}
+	cfg.Guard.ProtectMain = &protect
+
 	var sb strings.Builder
 	sb.WriteString("Sources:\n  ")
 	sb.WriteString(source)
@@ -86,5 +92,6 @@ func isZero(cfg Config) bool {
 		cfg.Hooks.IsZero() &&
 		cfg.Exec.IsZero() &&
 		cfg.FromSpec.IsZero() &&
-		cfg.Diff.IsZero()
+		cfg.Diff.IsZero() &&
+		cfg.Guard.IsZero()
 }

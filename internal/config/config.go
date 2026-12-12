@@ -125,6 +125,14 @@ func (b BatchConfig) IsZero() bool {
 	return len(b.Launch) == 0
 }
 
+type GuardConfig struct {
+	ProtectMain *bool `toml:"protect_main"`
+}
+
+func (g GuardConfig) IsZero() bool {
+	return g.ProtectMain == nil
+}
+
 type Config struct {
 	Sync     SyncConfig     `toml:"sync"`
 	Artifact ArtifactConfig `toml:"artifact"`
@@ -134,6 +142,7 @@ type Config struct {
 	FromSpec FromSpecConfig `toml:"from_spec"`
 	Diff     DiffConfig     `toml:"diff"`
 	Batch    BatchConfig    `toml:"batch"`
+	Guard    GuardConfig    `toml:"guard"`
 }
 
 // GlobalConfigPath returns the path to the global config file.
@@ -212,6 +221,9 @@ func Load(repoRoot string) (Config, error) {
 	if !fileCfg.Batch.IsZero() {
 		cfg.Batch = fileCfg.Batch
 	}
+	if !fileCfg.Guard.IsZero() {
+		cfg.Guard = fileCfg.Guard
+	}
 
 	slog.Debug("loaded .treepad.toml", "dir", repoRoot, "syncInclude", cfg.Sync.Include)
 	return cfg, nil
@@ -224,7 +236,8 @@ func defaults() Config {
 			FilenameTemplate: defaultArtifactFilenameTemplate,
 			ContentTemplate:  defaultArtifactContentTemplate,
 		},
-		Open: OpenConfig{Command: []string{"open", "{{.ArtifactPath}}"}},
-		Diff: DiffConfig{Base: "origin/main"},
+		Open:  OpenConfig{Command: []string{"open", "{{.ArtifactPath}}"}},
+		Diff:  DiffConfig{Base: "origin/main"},
+		Guard: GuardConfig{ProtectMain: new(false)},
 	}
 }
