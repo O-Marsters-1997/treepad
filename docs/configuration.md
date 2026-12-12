@@ -228,6 +228,21 @@ launch = ["claude", "{{.TicketURL}}"]
 
 With `launch` empty, `tp batch sync --launch` never starts a process — it only reports which members are materialised and have no Activity file yet, so you can start agents by hand.
 
+### `[guard]` section
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `protect_main` | bool | Marks the repo as one where work must not happen on `main` in the primary checkout. `tp` only stores the rule; a tool such as a Claude Code hook reads it with `tp config get guard.protect_main` |
+
+**Default:** `protect_main = false`.
+
+```toml
+[guard]
+protect_main = true
+```
+
+Set `protect_main = true` in the global config to protect every repo. A local `.treepad.toml` with `protect_main = false` overrides it. `tp config get guard.protect_main` prints `true` or `false`; an unknown key exits non-zero.
+
 ## Template Context
 
 Templates in `[artifact]` and `[open]` sections have access to the following variables:

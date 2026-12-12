@@ -16,6 +16,7 @@ func configCommand() *cli.Command {
 		Commands: []*cli.Command{
 			configInitCommand(),
 			configShowCommand(),
+			configGetCommand(),
 		},
 	}
 }
@@ -57,6 +58,20 @@ func configInitCommand() *cli.Command {
 				HooksOnly: hooksOnly,
 				Force:     cmd.Bool("force"),
 			})
+		},
+	}
+}
+
+func configGetCommand() *cli.Command {
+	return &cli.Command{
+		Name:      "get",
+		Usage:     "print one resolved config value, e.g. guard.protect_main",
+		ArgsUsage: "<key>",
+		Action: func(ctx context.Context, cmd *cli.Command) error {
+			if cmd.Args().Len() != 1 {
+				return errors.New("usage: tp config get <key>")
+			}
+			return treepad.ConfigGet(ctx, commandDeps(cmd), treepad.ConfigGetInput{Key: cmd.Args().First()})
 		},
 	}
 }

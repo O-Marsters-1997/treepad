@@ -61,6 +61,27 @@ func ConfigInit(ctx context.Context, d deps.Deps, in ConfigInitInput) error {
 	return nil
 }
 
+type ConfigGetInput struct {
+	Key string
+}
+
+func ConfigGet(ctx context.Context, d deps.Deps, in ConfigGetInput) error {
+	wts, err := worktree.List(ctx, d.Runner)
+	if err != nil {
+		return fmt.Errorf("list worktrees: %w", err)
+	}
+	main, err := worktree.MainWorktree(wts)
+	if err != nil {
+		return err
+	}
+	value, err := config.Get(main.Path, in.Key)
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintln(d.Out, value)
+	return err
+}
+
 type ConfigShowInput struct{}
 
 func ConfigShow(ctx context.Context, d deps.Deps, _ ConfigShowInput) error {

@@ -86,5 +86,6 @@ func isZero(cfg Config) bool {
 		cfg.Hooks.IsZero() &&
 		cfg.Exec.IsZero() &&
 		cfg.FromSpec.IsZero() &&
-		cfg.Diff.IsZero()
+		cfg.Diff.IsZero() &&
+		cfg.Guard.IsZero()
 }
